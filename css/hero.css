@@ -1,0 +1,196 @@
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    min-height: 100vh;
+
+    display: flex;
+
+    align-items: center;
+
+    padding: 120px 5% 80px;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(59, 47, 47, 0.97),
+            rgba(59, 47, 47, 0.75)
+        );
+}
+
+.hero-content {
+    width: 90%;
+    max-width: 1200px;
+
+    margin: auto;
+
+    color: var(--white);
+}
+
+.hero-small {
+    color: var(--accent);
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    letter-spacing: 3px;
+
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    max-width: 800px;
+
+    font-size: clamp(40px, 6vw, 75px);
+
+    line-height: 1.1;
+
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    color: var(--accent);
+}
+
+.hero-description {
+    max-width: 600px;
+
+    color: #ddd;
+
+    font-size: 18px;
+
+    line-height: 1.7;
+
+    margin-bottom: 35px;
+}
+
+
+/* Butonlar */
+
+.hero-buttons {
+    display: flex;
+
+    gap: 15px;
+
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+
+    padding: 15px 28px;
+
+    border-radius: 5px;
+
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+.btn-primary {
+    background: var(--accent);
+
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background: var(--secondary);
+
+    transform: translateY(-3px);
+}
+
+.btn-secondary {
+    border: 1px solid var(--white);
+
+    color: var(--white);
+}
+
+.btn-secondary:hover {
+    background: var(--white);
+
+    color: var(--primary);
+}
+
+
+/* =========================
+   İSTATİSTİK
+========================= */
+
+.stats {
+    padding: 60px 5%;
+
+    background: var(--secondary);
+
+    color: var(--white);
+}
+
+.stats-container {
+    width: 90%;
+    max-width: 1100px;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 30px;
+
+    text-align: center;
+}
+
+.stat strong {
+    display: block;
+
+    font-size: 42px;
+
+    color: var(--white);
+
+    margin-bottom: 8px;
+}
+
+.stat span {
+    font-size: 14px;
+
+    color: #eee;
+}
+
+/* =========================
+   SECTION
+========================= */
+
+section:not(#navbar) {
+    padding: 100px 5%;
+}
+
+.section-title {
+    text-align: center;
+
+    margin-bottom: 60px;
+}
+
+.section-title p,
+.section-label {
+    color: var(--accent);
+
+    font-size: 13px;
+
+    font-weight: bold;
+
+    letter-spacing: 3px;
+
+    margin-bottom: 12px;
+}
+
+.section-title h2 {
+    font-size: 42px;
+
+    margin-bottom: 15px;
+}
+
+.section-title span {
+    color: var(--text-light);
+}

@@ -1,0 +1,538 @@
+/* =========================
+   RENKLER
+========================= */
+
+:root {
+    --primary: #3B2F2F;
+    --secondary: #8B5E3C;
+    --accent: #D97706;
+
+    --background: #F5F1EA;
+
+    --white: #FFFFFF;
+
+    --text: #1F1F1F;
+    --text-light: #6B6B6B;
+}
+
+
+/* =========================
+   RESET
+========================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+
+    background: var(--background);
+    color: var(--text);
+
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+}
+
+
+/* =========================
+   NAVBAR
+========================= */
+
+#navbar {
+    width: 100%;
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    z-index: 1000;
+
+    background: rgba(59, 47, 47, 0.95);
+
+    transition: 0.3s;
+}
+
+#navbar.scrolled {
+    background: var(--primary);
+
+    box-shadow:
+        0 5px 25px rgba(0, 0, 0, 0.2);
+}
+
+.navbar-container {
+    width: 90%;
+    max-width: 1200px;
+
+    min-height: 80px;
+
+    margin: auto;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+}
+
+
+/* Logo */
+
+.navbar-logo a {
+    color: var(--white);
+
+    font-size: 26px;
+
+    font-weight: 700;
+}
+
+
+/* Menü */
+
+.navbar-menu ul {
+    display: flex;
+
+    align-items: center;
+
+    gap: 35px;
+
+    list-style: none;
+}
+
+.navbar-menu a {
+    position: relative;
+
+    color: var(--white);
+
+    font-size: 15px;
+
+    font-weight: 500;
+}
+
+.navbar-menu a::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    bottom: -7px;
+
+    width: 0;
+    height: 2px;
+
+    background: var(--accent);
+
+    transition: 0.3s;
+}
+
+.navbar-menu a:hover::after,
+.navbar-menu a.active::after {
+    width: 100%;
+}
+
+.navbar-menu a:hover,
+.navbar-menu a.active {
+    color: var(--accent);
+}
+
+
+/* Hamburger */
+
+.menu-toggle {
+    display: none;
+
+    width: 45px;
+    height: 45px;
+
+    border: none;
+
+    background: transparent;
+
+    cursor: pointer;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 5px;
+}
+
+.menu-toggle span {
+    width: 25px;
+    height: 2px;
+
+    background: var(--white);
+
+    transition: 0.3s;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    background: var(--primary);
+
+    color: var(--white);
+
+    padding: 50px 5%;
+}
+
+.footer-container {
+    width: 90%;
+    max-width: 1200px;
+
+    margin: auto;
+
+    text-align: center;
+}
+
+.footer-logo {
+    font-size: 28px;
+
+    font-weight: bold;
+
+    margin-bottom: 10px;
+}
+
+.footer-container p {
+    color: #ccc;
+
+    margin-bottom: 25px;
+}
+
+.footer-container span {
+    color: #888;
+
+    font-size: 13px;
+}
+
+
+/* =========================
+   SCROLL ANİMASYON
+========================= */
+
+.reveal {
+    opacity: 0;
+
+    transform: translateY(40px);
+
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+}
+
+.reveal.show {
+    opacity: 1;
+
+    transform: translateY(0);
+}
+
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 900px) {
+
+    .navbar-menu ul {
+        gap: 15px;
+    }
+
+    .navbar-menu a {
+        font-size: 13px;
+    }
+
+    .services-container {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .references-container {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .about-container,
+    .contact-container {
+        grid-template-columns: 1fr;
+
+        gap: 40px;
+    }
+
+    .stats-container {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+}
+
+
+/* =========================
+   MOBİL
+========================= */
+
+@media (max-width: 700px) {
+
+    /* Navbar */
+
+    .navbar-container {
+        min-height: 70px;
+    }
+
+    .navbar-logo a {
+        font-size: 22px;
+    }
+
+    .menu-toggle {
+        display: flex;
+    }
+
+    .navbar-menu {
+        position: absolute;
+
+        top: 70px;
+        left: 0;
+
+        width: 100%;
+
+        background: var(--primary);
+
+        max-height: 0;
+
+        overflow: hidden;
+
+        transition:
+            max-height 0.4s ease;
+    }
+
+    .navbar-menu.open {
+        max-height: 400px;
+
+        box-shadow:
+            0 10px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .navbar-menu ul {
+        flex-direction: column;
+
+        align-items: stretch;
+
+        gap: 0;
+
+        padding: 15px 5%;
+    }
+
+    .navbar-menu li {
+        width: 100%;
+    }
+
+    .navbar-menu a {
+        display: block;
+
+        padding: 15px 5px;
+
+        font-size: 16px;
+    }
+
+    .navbar-menu a::after {
+        display: none;
+    }
+
+
+    /* Hamburger animasyonu */
+
+    .menu-toggle.active span:nth-child(1) {
+        transform:
+            translateY(7px)
+            rotate(45deg);
+    }
+
+    .menu-toggle.active span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .menu-toggle.active span:nth-child(3) {
+        transform:
+            translateY(-7px)
+            rotate(-45deg);
+    }
+
+
+    /* Hero */
+
+    .hero {
+        min-height: 100vh;
+
+        padding: 120px 5% 70px;
+    }
+
+    .hero-content {
+        width: 100%;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    .hero-description {
+        font-size: 16px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+
+        width: 100%;
+    }
+
+    .btn {
+        width: 100%;
+
+        text-align: center;
+    }
+
+
+    /* Stats */
+
+    .stats {
+        padding: 50px 5%;
+    }
+
+    .stats-container {
+        grid-template-columns:
+            repeat(2, 1fr);
+
+        gap: 35px 15px;
+    }
+
+    .stat strong {
+        font-size: 32px;
+    }
+
+
+    /* Sections */
+
+    section:not(#navbar) {
+        padding: 70px 5%;
+    }
+
+    .section-title {
+        margin-bottom: 40px;
+    }
+
+    .section-title h2 {
+        font-size: 32px;
+    }
+
+
+    /* Hizmetler */
+
+    .services-container {
+        grid-template-columns: 1fr;
+
+        width: 100%;
+    }
+
+    .service-card {
+        padding: 30px 25px;
+    }
+
+
+    /* Hakkımızda */
+
+    .about-container {
+        width: 100%;
+    }
+
+    .about-image-box {
+        min-height: 280px;
+
+        font-size: 26px;
+    }
+
+    .about-content h2 {
+        font-size: 35px;
+    }
+
+
+    /* Referanslar */
+
+    .references-container {
+        grid-template-columns: 1fr;
+
+        width: 100%;
+    }
+
+    .reference-card {
+        height: 250px;
+    }
+
+
+    /* İletişim */
+
+    .contact-container {
+        width: 100%;
+    }
+
+    .contact-content h2 {
+        font-size: 35px;
+    }
+
+    .contact-item {
+        padding: 20px;
+    }
+
+
+    /* Footer */
+
+    footer {
+        padding: 40px 5%;
+    }
+
+}
+
+
+/* =========================
+   KÜÇÜK TELEFON
+========================= */
+
+@media (max-width: 380px) {
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .hero-small {
+        font-size: 11px;
+
+        letter-spacing: 2px;
+    }
+
+    .stat strong {
+        font-size: 28px;
+    }
+
+}
+@media (max-width: 700px) {
+
+    .about-image-box {
+        min-height: 300px;
+        padding: 25px;
+    }
+
+    .about-image-box img {
+        max-width: 320px;
+    }
+
+}

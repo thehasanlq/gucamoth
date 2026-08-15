@@ -1,0 +1,76 @@
+
+/* =========================
+   İLETİŞİM
+========================= */
+
+.contact {
+    background: var(--background);
+}
+
+.contact-container {
+    width: 90%;
+    max-width: 1200px;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 80px;
+
+    align-items: center;
+}
+
+.contact-content h2 {
+    font-size: 45px;
+
+    line-height: 1.2;
+
+    margin-bottom: 20px;
+}
+
+.contact-content h2 span {
+    color: var(--accent);
+}
+
+.contact-content > p:last-child {
+    color: var(--text-light);
+
+    line-height: 1.7;
+
+    max-width: 500px;
+}
+
+.contact-info {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 20px;
+}
+
+.contact-item {
+    background: var(--white);
+
+    padding: 25px;
+
+    border-left: 4px solid var(--accent);
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+.contact-item strong {
+    font-size: 14px;
+
+    color: var(--secondary);
+}
+
+.contact-item span {
+    font-size: 18px;
+}
